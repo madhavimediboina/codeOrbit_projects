@@ -1,0 +1,40 @@
+"""
+CodeOrbit Internship - Task 1: Simple Calculator
+A beginner-friendly calculator for +, -, *, and /.
+"""
+
+def get_number(message):
+    """Ask the user for a number and handle invalid input."""
+    while True:
+        try:
+            return float(input(message))
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
+def calculator():
+    print("\n--- Simple Calculator ---")
+    first_number = get_number("Enter the first number: ")
+    operator = input("Choose an operation (+, -, *, /): ").strip()
+    second_number = get_number("Enter the second number: ")
+
+    # Perform the selected arithmetic operation.
+    if operator == "+":
+        result = first_number + second_number
+    elif operator == "-":
+        result = first_number - second_number
+    elif operator == "*":
+        result = first_number * second_number
+    elif operator == "/":
+        # Division by zero is not allowed.
+        if second_number == 0:
+            print("Error: Cannot divide by zero.")
+            return
+        result = first_number / second_number
+    else:
+        print("Invalid operator. Please choose +, -, *, or /.")
+        return
+
+    print("Result:", result)
+
+if __name__ == "__main__":
+    calculator()
